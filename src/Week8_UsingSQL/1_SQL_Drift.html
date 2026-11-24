@@ -94,7 +94,8 @@ late AppDatabase db;
 </pre>
 
 
-    <p>Now you can use your database object to call the stored functions you declared in the .drift file:
+    <p>Now you can use your database object to call the stored functions you declared in the .drift file. The insert function
+        will return the ID that the database generated for you to add to your in-memory list:
         <pre>
     // 1. Insert a user (returns generated ID)
     db.saveUser('JohnDoe', 'Jazz', 101).then((id) async {
