@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="../main.css">
+    <title>Alfred web server</Title>
+</head>
+<body>
+<h1>Alfred web server</h1>
+<p>Flutter is loosely based on Android, so it inherits SQLite from how Android implements it. However, SQLite uses a lot
+ of common code (called boilerplate) to set up a database and queries. There are newer libraries that now
+generate the database code for you so it is easier to manage. One of the most popular libraries in Flutter is called the Drift library:
+
+
+<a href="https://pub.dev/packages/alfred" target="_blank">https://pub.dev/packages/alfred</a>
+
+    <br> The Drift library can be used for all platforms, including Web Applications. To get started, have a look at this tutorial:
+    <a href="https://r1n1os.medium.com/drift-local-database-for-flutter-part-1-intro-setup-and-migration-09a64d44f6df" target="_blank">https://r1n1os.medium.com/drift-local-database-for-flutter-part-1-intro-setup-and-migration-09a64d44f6df</a>
+</p>
+
+<p> To install the Drift libraries, run these commands:
+    <pre>
+    flutter pub add drift drift_flutter path_provider path  sqlite3_flutter_libs
+
+    //These are development dependencies for compiling, not running, so add -d flag
+    flutter pub add -d build_runner drift_dev
+</pre>
+<p>Next, create a new file to write the SQL create table statment for the table you will create to store your items.
+    The file must have end with <b>.drift</b>. I'll use the name "table.drift". Within the .drift file, write your table creation statement in SQL::
+<pre>import 'package:alfred/alfred.dart';
+
+void main() async {
+  final app = Alfred();
+
+  app.get('/example', (req, res) => 'Hello world');
+
+  await app.listen();
+}
+</pre>
+
+<p><a href="https://www.youtube.com/playlist?list=PLkEq83S97rEWsgFEzwBW2pxB7pRYb9wAB" target="_blank">https://www.youtube.com/playlist?list=PLkEq83S97rEWsgFEzwBW2pxB7pRYb9wAB</a>
+<br><br><br><br><br><br>
+</body></html>

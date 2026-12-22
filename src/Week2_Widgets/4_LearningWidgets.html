@@ -16,6 +16,9 @@
 <p>Then click "Clone". Your Android Studio will copy all the files that are located in that repository to your computer. You should
     then open the project in a new window.
 </p>
+<hr>
+<h1>Simple widgets</h1>
+
 <h2>Image</h2>
 <p>Images can be any of the normal image formats: JPG, PNG, GIF, BMP. Let's start by downloading an image from the internet onto our computer:
     <a href="https://educationontario.com/app/uploads/2022/04/HiRes_20190612-IMG_04520-476-scaled.jpg" target="_blank">https://educationontario.com/app/uploads/2022/04/HiRes_20190612-IMG_04520-476-scaled.jpg</a>
@@ -65,6 +68,7 @@ You don't need to recompile and restart your program.</p>
 <!-- p>Then to upload those changes to your Github repository, click on the "Push" button to send your changes <img src="images/pushChanges.png"> </p-->
 
 <hr>
+
 <h2>Text</h2>
 <p> We have already looked at <b>Text</b> last week, but the Text widget normally shows a String. You can also change the size and colour of the string using
     the <b>style</b> parameter.
@@ -89,8 +93,14 @@ string "Hello" with the function: <pre>translate('your_key')</pre>
     and a colour of _________</pre>
 </p>
 <hr>
+<h1>Modifying Widgets</h1>
+<p>These next widgets are objects that take an existing Widget (like Text or Image), and modify them slightly.
+They can add padding around them, position them, change their colour, etc. They all have a <b>child:</b> parameter, which
+is the object they are modifying. </p>
+
     <h2>Button</h2><p>
-A button is just an area on the screen that you can click on. The area can have either a Text or Image widget in it. Let's have a look:
+A button is just an area on the screen that you can click on. They have a child parameter that can have either a Text or Image widget
+    in it and when the user clicks on that child item, your program runs a function in response. Let's have a look:
 <pre>  //Buttons behave the same, but there are different types that just look different:
     ElevatedButton( onPressed: buttonClicked, child:  Text("Click me")  )
     OutlinedButton( onPressed: buttonClicked, child:  Text("Click me")  )
@@ -149,7 +159,7 @@ Basically, you just add a Semantics tag, and put a child widget that goes with y
     TextField allows a user to type in some text. This is used for login name, password, address, etc. In Flutter, you use a
     <b>TextField()</b> widget. However this widgets needs a <b>
     TextEditingController</b> object to read what the user has typed so go ahead and define an instance variable:
-    <pre>  late TextEditingController _controller; </pre>
+    <pre>  late TextEditingController _controller;  //<<<< It's a private variable </pre>
 <p> The keyword <b>late</b> means that the object will be initialized later, but the variable is not nullable. This brings us to some of the lifecycle functions of Flutter. A State
     class inherits a <b>void initState()</b> function that always gets called first, sort of like a constructor.
     There is also a <b> void dispose() </b> function that gets called when the widget is deleted. You must use these functions to create and then dispose of the TextEditingController:

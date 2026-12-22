@@ -37,6 +37,15 @@ will make the variable type to be what it is first equal to:
 always have what it was first initialized to, then you can use
 <strong>const</strong> instead of var. <pre>  const PI = 3.14; //Always double 3.14
   const URL = "http://www.google.com"; //Always String "http://www.google.com </pre></p>
+
+<p> Dart supports Private and Public variables. If you declare a variable, function, or class with underscore "_", then
+it is Private. Otherwise, it is Public.
+<pre>
+  int _age = 0; // private because begins with _
+
+  void getAge() { return _age; }  //a public function because doesn't start with _
+</pre>
+</p>
 <hr>
 <h1 >Nullable objects</h1>
 <p>Dart is one of several new languages that introduces a term called Nullable, meaning that the variable can
@@ -53,7 +62,7 @@ null:</p>
 <p>can be shortened to</p>
 <p><pre>return name?.length;</pre></p>
 <p>Dart has a "null else" operator, which gets run if the object happens to be null:
-<pre>name?.length ?? 0   // the ?? gets returned if name is null</pre></p>
+<pre>name?.length ?? 0   // after the ?? gets returned if name is null</pre></p>
 <p>Another way to explain it is that if an object is not nullable, then you never have to check that
 it's null because that's impossible!</p>
 <hr>
